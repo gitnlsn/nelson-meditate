@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { SITE_CONFIG } from "@/lib/constants";
+import { trackEvent } from "@/lib/gtm";
 
 interface HotmartCheckoutProps {
   className?: string;
@@ -39,6 +40,13 @@ export default function HotmartCheckout({
   return (
     <a
       href={SITE_CONFIG.hotmartCheckoutUrl}
+      onClick={() =>
+        trackEvent("begin_checkout", {
+          currency: "BRL",
+          value: 150.0,
+          item_name: SITE_CONFIG.brandName,
+        })
+      }
       className={`hotmart-fb hotmart__button-checkout ${className}`}
     >
       {children}

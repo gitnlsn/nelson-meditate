@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
+import {
+  GoogleTagManager,
+  GoogleTagManagerNoscript,
+} from "@/components/analytics/GoogleTagManager";
 import "./globals.css";
+
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -65,9 +71,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
+      {gtmId && <GoogleTagManager gtmId={gtmId} />}
       <body
         className={`${playfair.variable} ${dmSans.variable} antialiased`}
       >
+        {gtmId && <GoogleTagManagerNoscript gtmId={gtmId} />}
         {children}
       </body>
     </html>
